@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — StudyFlow</title>
+  <meta name="description" content="Manage account, notification, and appearance settings, including dark mode." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+  <div class="sidebar-overlay"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="sidebar-brand">
+        <div class="logo-mark">SF</div>
+        <span>StudyFlow</span>
+      </div>
+      <nav class="nav-group">
+        <p class="nav-group-label">Menu</p>
+        <a href="dashboard.html" class="nav-link"><i class="fa-solid fa-grid-2"></i>Dashboard</a>
+        <a href="planner.html" class="nav-link"><i class="fa-regular fa-calendar-days"></i>Study Planner</a>
+        <a href="calendar.html" class="nav-link"><i class="fa-solid fa-calendar"></i>Calendar</a>
+        <a href="assignments.html" class="nav-link"><i class="fa-solid fa-list-check"></i>Assignments</a>
+        <a href="assistant.html" class="nav-link"><i class="fa-solid fa-sparkles"></i>AI Assistant</a>
+        <a href="progress.html" class="nav-link"><i class="fa-solid fa-chart-line"></i>Progress</a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="profile.html" class="nav-link"><i class="fa-regular fa-user"></i>Profile</a>
+        <a href="settings.html" class="nav-link active"><i class="fa-solid fa-gear"></i>Settings</a>
+        <a href="index.html" class="nav-link" data-logout><i class="fa-solid fa-arrow-right-from-bracket"></i>Logout</a>
+      </div>
+    </aside>
+
+    <div>
+      <header class="topbar">
+        <button class="hamburger-btn" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+        <label class="topbar-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" placeholder="Search tasks, assignments, notes..." aria-label="Search" />
+        </label>
+        <div class="topbar-actions">
+          <button class="icon-btn" data-notif-btn aria-label="Notifications"><i class="fa-regular fa-bell"></i><span class="dot"></span></button>
+          <a href="profile.html" class="user-chip">
+            <div class="avatar">BR</div>
+            <span class="user-name">Bushra Rahman</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <div class="greeting-row">
+          <div>
+            <h1 class="page-title">Settings</h1>
+            <p class="page-subtitle">Manage your account and app preferences.</p>
+          </div>
+        </div>
+
+        <div class="grid-2" style="grid-template-columns: 220px 1fr;">
+          <nav class="settings-nav" aria-label="Settings sections">
+            <a href="#account" class="active">Account</a>
+            <a href="#notifications">Notifications</a>
+            <a href="#appearance">Appearance</a>
+            <a href="#language">Language</a>
+          </nav>
+
+          <div class="flex" style="flex-direction:column; gap:24px;">
+            <div class="card card-pad" id="account">
+              <h2 class="section-title mb-4">Account Settings</h2>
+              <div class="field"><label for="s-name">Full name</label><input type="text" id="s-name" value="Bushra Rahman" /></div>
+              <div class="field"><label for="s-email">Email</label><input type="email" id="s-email" value="bushra.rahman@university.edu" /></div>
+              <div class="field" style="margin-bottom:0;"><label for="s-password">New password</label><input type="password" id="s-password" placeholder="Leave blank to keep current password" /></div>
+            </div>
+
+            <div class="card card-pad" id="notifications">
+              <h2 class="section-title mb-4">Notification Settings</h2>
+              <div class="pref-row">
+                <div><h4>Assignment reminders</h4><p>Get a nudge before deadlines</p></div>
+                <label class="switch"><input type="checkbox" checked /><span class="switch-track"></span></label>
+              </div>
+              <div class="pref-row">
+                <div><h4>Daily study reminder</h4><p>A reminder to start your session</p></div>
+                <label class="switch"><input type="checkbox" checked /><span class="switch-track"></span></label>
+              </div>
+              <div class="pref-row">
+                <div><h4>Weekly summary email</h4><p>A recap of your week every Sunday</p></div>
+                <label class="switch"><input type="checkbox" /><span class="switch-track"></span></label>
+              </div>
+            </div>
+
+            <div class="card card-pad" id="appearance">
+              <h2 class="section-title mb-4">Appearance</h2>
+              <div class="pref-row">
+                <div><h4>Dark mode</h4><p>Switch between light and dark themes</p></div>
+                <label class="switch"><input type="checkbox" data-theme-toggle /><span class="switch-track"></span></label>
+              </div>
+              <div style="margin-top:var(--space-4);">
+                <div class="theme-option-grid">
+                  <div class="theme-option" data-theme="light">
+                    <div class="theme-preview light"></div>
+                    <span>Light</span>
+                  </div>
+                  <div class="theme-option" data-theme="dark">
+                    <div class="theme-preview dark"></div>
+                    <span>Dark</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card card-pad" id="language">
+              <h2 class="section-title mb-4">Language</h2>
+              <div class="field" style="margin-bottom:0; max-width:280px;">
+                <label for="s-language">App language</label>
+                <select id="s-language">
+                  <option>English (US)</option>
+                  <option>Bengali</option>
+                  <option>Spanish</option>
+                  <option>French</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex-between">
+              <button class="btn btn-danger" data-logout><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+              <button class="btn btn-primary" id="save-settings"><i class="fa-solid fa-check"></i> Save Settings</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <ul>
+      <li><a href="dashboard.html"><i class="fa-solid fa-grid-2"></i>Home</a></li>
+      <li><a href="planner.html"><i class="fa-regular fa-calendar-days"></i>Planner</a></li>
+      <li><a href="assignments.html"><i class="fa-solid fa-list-check"></i>Tasks</a></li>
+      <li><a href="assistant.html"><i class="fa-solid fa-sparkles"></i>AI</a></li>
+      <li><a href="profile.html"><i class="fa-regular fa-user"></i>Profile</a></li>
+    </ul>
+  </nav>
+
+  <div id="toast-container"></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Planner — StudyFlow</title>
+  <meta name="description" content="Plan your weekly study sessions and stay consistent with the Pomodoro timer." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+  <div class="sidebar-overlay"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="sidebar-brand">
+        <div class="logo-mark">SF</div>
+        <span>StudyFlow</span>
+      </div>
+      <nav class="nav-group">
+        <p class="nav-group-label">Menu</p>
+        <a href="dashboard.html" class="nav-link"><i class="fa-solid fa-grid-2"></i>Dashboard</a>
+        <a href="planner.html" class="nav-link active"><i class="fa-regular fa-calendar-days"></i>Study Planner</a>
+        <a href="calendar.html" class="nav-link"><i class="fa-solid fa-calendar"></i>Calendar</a>
+        <a href="assignments.html" class="nav-link"><i class="fa-solid fa-list-check"></i>Assignments</a>
+        <a href="assistant.html" class="nav-link"><i class="fa-solid fa-sparkles"></i>AI Assistant</a>
+        <a href="progress.html" class="nav-link"><i class="fa-solid fa-chart-line"></i>Progress</a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="profile.html" class="nav-link"><i class="fa-regular fa-user"></i>Profile</a>
+        <a href="settings.html" class="nav-link"><i class="fa-solid fa-gear"></i>Settings</a>
+        <a href="index.html" class="nav-link" data-logout><i class="fa-solid fa-arrow-right-from-bracket"></i>Logout</a>
+      </div>
+    </aside>
+
+    <div>
+      <header class="topbar">
+        <button class="hamburger-btn" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+        <label class="topbar-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" placeholder="Search tasks, assignments, notes..." aria-label="Search" />
+        </label>
+        <div class="topbar-actions">
+          <button class="icon-btn" data-notif-btn aria-label="Notifications"><i class="fa-regular fa-bell"></i><span class="dot"></span></button>
+          <a href="profile.html" class="user-chip">
+            <div class="avatar">BR</div>
+            <span class="user-name">Bushra Rahman</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <div class="greeting-row">
+          <div>
+            <h1 class="page-title">Study Planner</h1>
+            <p class="page-subtitle">Plan your study sessions and stay consistent.</p>
+          </div>
+        </div>
+
+        <div class="card card-pad mb-5">
+          <div class="flex-between mb-4">
+            <h2 class="section-title">This Week</h2>
+            <span class="badge badge-info">Mon – Sun</span>
+          </div>
+          <div class="week-grid">
+            <div class="day-column">
+              <p class="day-column-head today">Mon</p>
+              <div class="day-block"><span class="t">09:00</span>UI/UX Design</div>
+              <div class="day-block c-testing"><span class="t">11:00</span>Software Testing</div>
+              <div class="day-block c-revision"><span class="t">17:00</span>Revision</div>
+            </div>
+            <div class="day-column">
+              <p class="day-column-head">Tue</p>
+              <div class="day-block c-programming"><span class="t">14:00</span>Programming</div>
+              <div class="day-block c-testing"><span class="t">17:00</span>Software Testing</div>
+            </div>
+            <div class="day-column">
+              <p class="day-column-head">Wed</p>
+              <div class="day-block"><span class="t">09:00</span>UI/UX Design</div>
+              <div class="day-block c-revision"><span class="t">17:00</span>Revision</div>
+            </div>
+            <div class="day-column">
+              <p class="day-column-head">Thu</p>
+              <div class="day-block c-programming"><span class="t">14:00</span>Programming</div>
+            </div>
+            <div class="day-column">
+              <p class="day-column-head">Fri</p>
+              <div class="day-block"><span class="t">09:00</span>UI/UX Design</div>
+              <div class="day-block c-testing"><span class="t">11:00</span>Software Testing</div>
+            </div>
+            <div class="day-column">
+              <p class="day-column-head">Sat</p>
+              <div class="day-block c-revision"><span class="t">10:00</span>Revision</div>
+            </div>
+            <div class="day-column">
+              <p class="day-column-head">Sun</p>
+              <div class="empty-state" style="padding: var(--space-4) 0;"><p class="text-sm">Rest day</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card card-pad">
+            <h2 class="section-title mb-4">Subjects</h2>
+            <div class="subject-card">
+              <span class="subject-dot" style="background:#4F46E5;"></span>
+              <div class="subject-info">
+                <h4>UI/UX Design</h4>
+                <div class="progress-track"><div class="progress-fill" style="width:65%"></div></div>
+              </div>
+              <span class="subject-hours">6.5 hrs</span>
+            </div>
+            <div class="subject-card">
+              <span class="subject-dot" style="background:#F59E0B;"></span>
+              <div class="subject-info">
+                <h4>Software Testing</h4>
+                <div class="progress-track"><div class="progress-fill" style="width:45%; background:#F59E0B;"></div></div>
+              </div>
+              <span class="subject-hours">4 hrs</span>
+            </div>
+            <div class="subject-card">
+              <span class="subject-dot" style="background:#22C55E;"></span>
+              <div class="subject-info">
+                <h4>Database</h4>
+                <div class="progress-track"><div class="progress-fill" style="width:80%; background:#22C55E;"></div></div>
+              </div>
+              <span class="subject-hours">7 hrs</span>
+            </div>
+            <div class="subject-card">
+              <span class="subject-dot" style="background:#7C3AED;"></span>
+              <div class="subject-info">
+                <h4>Computer Networks</h4>
+                <div class="progress-track"><div class="progress-fill" style="width:30%; background:#7C3AED;"></div></div>
+              </div>
+              <span class="subject-hours">2.5 hrs</span>
+            </div>
+            <div class="subject-card">
+              <span class="subject-dot" style="background:#EF4444;"></span>
+              <div class="subject-info">
+                <h4>Programming</h4>
+                <div class="progress-track"><div class="progress-fill" style="width:55%; background:#EF4444;"></div></div>
+              </div>
+              <span class="subject-hours">5 hrs</span>
+            </div>
+          </div>
+
+          <div class="card card-pad pomodoro-card">
+            <h2 class="section-title" style="align-self:flex-start;">Pomodoro Timer</h2>
+            <div class="pomodoro-ring" id="pomodoro-ring">
+              <span class="time" id="pomodoro-time">25:00</span>
+              <span class="mode" id="pomodoro-mode">Focus</span>
+            </div>
+            <div class="pomodoro-controls">
+              <button class="btn btn-primary" id="pomodoro-start">Start</button>
+              <button class="btn btn-secondary" id="pomodoro-pause">Pause</button>
+              <button class="btn btn-ghost" id="pomodoro-reset">Reset</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <ul>
+      <li><a href="dashboard.html"><i class="fa-solid fa-grid-2"></i>Home</a></li>
+      <li><a href="planner.html" class="active"><i class="fa-regular fa-calendar-days"></i>Planner</a></li>
+      <li><a href="assignments.html"><i class="fa-solid fa-list-check"></i>Tasks</a></li>
+      <li><a href="assistant.html"><i class="fa-solid fa-sparkles"></i>AI</a></li>
+      <li><a href="profile.html"><i class="fa-regular fa-user"></i>Profile</a></li>
+    </ul>
+  </nav>
+
+  <div id="toast-container"></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/planner.js"></script>
+</body>
+</html>

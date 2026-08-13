@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Progress — StudyFlow</title>
+  <meta name="description" content="Track your overall progress, study hours, and achievements." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+  <div class="sidebar-overlay"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="sidebar-brand">
+        <div class="logo-mark">SF</div>
+        <span>StudyFlow</span>
+      </div>
+      <nav class="nav-group">
+        <p class="nav-group-label">Menu</p>
+        <a href="dashboard.html" class="nav-link"><i class="fa-solid fa-grid-2"></i>Dashboard</a>
+        <a href="planner.html" class="nav-link"><i class="fa-regular fa-calendar-days"></i>Study Planner</a>
+        <a href="calendar.html" class="nav-link"><i class="fa-solid fa-calendar"></i>Calendar</a>
+        <a href="assignments.html" class="nav-link"><i class="fa-solid fa-list-check"></i>Assignments</a>
+        <a href="assistant.html" class="nav-link"><i class="fa-solid fa-sparkles"></i>AI Assistant</a>
+        <a href="progress.html" class="nav-link active"><i class="fa-solid fa-chart-line"></i>Progress</a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="profile.html" class="nav-link"><i class="fa-regular fa-user"></i>Profile</a>
+        <a href="settings.html" class="nav-link"><i class="fa-solid fa-gear"></i>Settings</a>
+        <a href="index.html" class="nav-link" data-logout><i class="fa-solid fa-arrow-right-from-bracket"></i>Logout</a>
+      </div>
+    </aside>
+
+    <div>
+      <header class="topbar">
+        <button class="hamburger-btn" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+        <label class="topbar-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" placeholder="Search tasks, assignments, notes..." aria-label="Search" />
+        </label>
+        <div class="topbar-actions">
+          <button class="icon-btn" data-notif-btn aria-label="Notifications"><i class="fa-regular fa-bell"></i><span class="dot"></span></button>
+          <a href="profile.html" class="user-chip">
+            <div class="avatar">BR</div>
+            <span class="user-name">Bushra Rahman</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <div class="greeting-row">
+          <div>
+            <h1 class="page-title">Progress</h1>
+            <p class="page-subtitle">See how far you've come this semester.</p>
+          </div>
+        </div>
+
+        <div class="grid-4 mb-5">
+          <div class="card card-pad stat-card">
+            <div class="stat-icon" style="background:var(--primary-light); color:var(--primary);"><i class="fa-solid fa-chart-pie"></i></div>
+            <span class="stat-value">78%</span>
+            <span class="stat-label">Overall Progress</span>
+          </div>
+          <div class="card card-pad stat-card">
+            <div class="stat-icon" style="background:var(--success-light); color:var(--success);"><i class="fa-regular fa-clock"></i></div>
+            <span class="stat-value">18.5 hrs</span>
+            <span class="stat-label">Weekly Study Hours</span>
+          </div>
+          <div class="card card-pad stat-card">
+            <div class="stat-icon" style="background:var(--warning-light); color:var(--warning);"><i class="fa-solid fa-circle-check"></i></div>
+            <span class="stat-value">24</span>
+            <span class="stat-label">Assignments Completed</span>
+          </div>
+          <div class="card card-pad stat-card">
+            <div class="stat-icon" style="background:var(--danger-light); color:var(--danger);"><i class="fa-solid fa-fire"></i></div>
+            <span class="stat-value">7 days</span>
+            <span class="stat-label">Current Streak</span>
+          </div>
+        </div>
+
+        <div class="grid-2 mb-5">
+          <div class="card card-pad">
+            <h2 class="section-title mb-4">Weekly Study Hours</h2>
+            <div class="chart-wrap"><canvas id="hours-chart"></canvas></div>
+          </div>
+          <div class="card card-pad">
+            <h2 class="section-title mb-4">Overall Progress</h2>
+            <div class="ring-chart-wrap">
+              <div class="ring-chart">
+                <canvas id="progress-ring" width="140" height="140"></canvas>
+                <div class="ring-value">78%</div>
+              </div>
+              <div>
+                <p class="text-sm text-secondary" style="margin-bottom:8px;">You're ahead of schedule for this semester. Keep up the consistent daily sessions.</p>
+                <span class="badge badge-low"><i class="fa-solid fa-arrow-up"></i> +6% this month</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2 mb-5">
+          <div class="card card-pad">
+            <h2 class="section-title mb-4">Subject Progress</h2>
+            <div class="chart-wrap"><canvas id="subject-chart"></canvas></div>
+          </div>
+          <div class="card card-pad">
+            <h2 class="section-title mb-4">Assignment Completion</h2>
+            <div class="chart-wrap"><canvas id="completion-chart"></canvas></div>
+          </div>
+        </div>
+
+        <div class="card card-pad">
+          <h2 class="section-title mb-4">Achievements</h2>
+          <div class="grid-3">
+            <div class="achievement-card">
+              <div class="achievement-icon">🏆</div>
+              <div><p class="achievement-title">7-Day Streak</p><p class="achievement-desc">Studied every day this week</p></div>
+            </div>
+            <div class="achievement-card">
+              <div class="achievement-icon">🎯</div>
+              <div><p class="achievement-title">20 Assignments Completed</p><p class="achievement-desc">Great follow-through</p></div>
+            </div>
+            <div class="achievement-card">
+              <div class="achievement-icon">📚</div>
+              <div><p class="achievement-title">50 Study Hours</p><p class="achievement-desc">Logged this semester</p></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <ul>
+      <li><a href="dashboard.html"><i class="fa-solid fa-grid-2"></i>Home</a></li>
+      <li><a href="planner.html"><i class="fa-regular fa-calendar-days"></i>Planner</a></li>
+      <li><a href="assignments.html"><i class="fa-solid fa-list-check"></i>Tasks</a></li>
+      <li><a href="assistant.html"><i class="fa-solid fa-sparkles"></i>AI</a></li>
+      <li><a href="profile.html"><i class="fa-regular fa-user"></i>Profile</a></li>
+    </ul>
+  </nav>
+
+  <div id="toast-container"></div>
+
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const wait = setInterval(() => {
+        if (typeof Chart === 'undefined') return;
+        clearInterval(wait);
+
+        const styles = getComputedStyle(document.documentElement);
+        const primary = styles.getPropertyValue('--primary').trim();
+        const secondary = styles.getPropertyValue('--secondary').trim();
+        const success = styles.getPropertyValue('--success').trim();
+        const warning = styles.getPropertyValue('--warning').trim();
+        const danger = styles.getPropertyValue('--danger').trim();
+        const border = styles.getPropertyValue('--border').trim();
+        const textSecondary = styles.getPropertyValue('--text-secondary').trim();
+
+        new Chart(document.getElementById('hours-chart'), {
+          type: 'line',
+          data: {
+            labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+            datasets: [{
+              label: 'Hours',
+              data: [14, 16.5, 15, 18.5],
+              borderColor: primary,
+              backgroundColor: primary + '22',
+              fill: true,
+              tension: 0.35,
+              pointBackgroundColor: primary,
+              pointRadius: 4,
+            }],
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: { grid: { color: border }, ticks: { color: textSecondary } },
+              x: { grid: { display: false }, ticks: { color: textSecondary } },
+            },
+          },
+        });
+
+        new Chart(document.getElementById('progress-ring'), {
+          type: 'doughnut',
+          data: {
+            datasets: [{ data: [78, 22], backgroundColor: [primary, border], borderWidth: 0 }],
+          },
+          options: { responsive: false, cutout: '75%', plugins: { legend: { display: false }, tooltip: { enabled: false } } },
+        });
+
+        new Chart(document.getElementById('subject-chart'), {
+          type: 'bar',
+          data: {
+            labels: ['UI/UX', 'Testing', 'Database', 'Networks', 'Programming'],
+            datasets: [{
+              data: [65, 45, 80, 30, 55],
+              backgroundColor: [primary, warning, success, secondary, danger],
+              borderRadius: 8,
+              maxBarThickness: 28,
+            }],
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { max: 100, grid: { color: border }, ticks: { color: textSecondary } },
+              y: { grid: { display: false }, ticks: { color: textSecondary } },
+            },
+          },
+        });
+
+        new Chart(document.getElementById('completion-chart'), {
+          type: 'doughnut',
+          data: {
+            labels: ['Completed', 'In Progress', 'To Do'],
+            datasets: [{ data: [24, 6, 4], backgroundColor: [success, warning, border], borderWidth: 0 }],
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom', labels: { color: textSecondary, boxWidth: 10, padding: 16, font: { size: 12.5 } } } },
+          },
+        });
+      }, 50);
+    });
+  </script>
+</body>
+</html>

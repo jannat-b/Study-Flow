@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — StudyFlow</title>
+  <meta name="description" content="Your daily study overview: tasks, assignments, and progress at a glance." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+  <div class="sidebar-overlay"></div>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="sidebar-brand">
+        <div class="logo-mark">SF</div>
+        <span>StudyFlow</span>
+      </div>
+
+      <nav class="nav-group">
+        <p class="nav-group-label">Menu</p>
+        <a href="dashboard.html" class="nav-link active"><i class="fa-solid fa-grid-2"></i>Dashboard</a>
+        <a href="planner.html" class="nav-link"><i class="fa-regular fa-calendar-days"></i>Study Planner</a>
+        <a href="calendar.html" class="nav-link"><i class="fa-solid fa-calendar"></i>Calendar</a>
+        <a href="assignments.html" class="nav-link"><i class="fa-solid fa-list-check"></i>Assignments</a>
+        <a href="assistant.html" class="nav-link"><i class="fa-solid fa-sparkles"></i>AI Assistant</a>
+        <a href="progress.html" class="nav-link"><i class="fa-solid fa-chart-line"></i>Progress</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="profile.html" class="nav-link"><i class="fa-regular fa-user"></i>Profile</a>
+        <a href="settings.html" class="nav-link"><i class="fa-solid fa-gear"></i>Settings</a>
+        <a href="index.html" class="nav-link" data-logout><i class="fa-solid fa-arrow-right-from-bracket"></i>Logout</a>
+      </div>
+    </aside>
+
+    <div>
+      <!-- Topbar -->
+      <header class="topbar">
+        <button class="hamburger-btn" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+        <label class="topbar-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" placeholder="Search tasks, assignments, notes..." aria-label="Search" />
+        </label>
+        <div class="topbar-actions">
+          <button class="icon-btn" data-notif-btn aria-label="Notifications"><i class="fa-regular fa-bell"></i><span class="dot"></span></button>
+          <a href="profile.html" class="user-chip">
+            <div class="avatar">J </div>
+            <span class="user-name">Jannat</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Main content -->
+      <main class="main-content">
+        <div class="greeting-row">
+          <div>
+            <h1 class="page-title">Good Morning, Jannat 👋</h1>
+            <p class="page-subtitle">Here's your study overview for today.</p>
+          </div>
+          <a href="planner.html" class="btn btn-primary"><i class="fa-solid fa-plus"></i> New Study Session</a>
+        </div>
+
+        <!-- Summary cards -->
+        <div class="grid-4 mb-5">
+          <div class="card card-pad stat-card">
+            <div class="stat-card-top">
+              <div class="stat-icon" style="background:var(--primary-light); color:var(--primary);"><i class="fa-solid fa-list-check"></i></div>
+              <span class="stat-trend up"><i class="fa-solid fa-arrow-up"></i> 2</span>
+            </div>
+            <span class="stat-value" id="tasks-remaining-count">5 tasks</span>
+            <span class="stat-label">Today's Tasks</span>
+          </div>
+          <div class="card card-pad stat-card">
+            <div class="stat-card-top">
+              <div class="stat-icon" style="background:var(--success-light); color:var(--success);"><i class="fa-regular fa-clock"></i></div>
+              <span class="stat-trend up"><i class="fa-solid fa-arrow-up"></i> 0.5h</span>
+            </div>
+            <span class="stat-value">4.5 hrs</span>
+            <span class="stat-label">Study Hours Today</span>
+          </div>
+          <div class="card card-pad stat-card">
+            <div class="stat-card-top">
+              <div class="stat-icon" style="background:var(--warning-light); color:var(--warning);"><i class="fa-regular fa-file-lines"></i></div>
+            </div>
+            <span class="stat-value">2 upcoming</span>
+            <span class="stat-label">Assignments</span>
+          </div>
+          <div class="card card-pad stat-card">
+            <div class="stat-card-top">
+              <div class="stat-icon" style="background:var(--danger-light); color:var(--danger);"><i class="fa-solid fa-fire"></i></div>
+              <span class="stat-trend up"><i class="fa-solid fa-arrow-up"></i> streak</span>
+            </div>
+            <span class="stat-value">7 days</span>
+            <span class="stat-label">Study Streak</span>
+          </div>
+        </div>
+
+        <div class="grid-2 mb-5">
+          <!-- Left column -->
+          <div class="flex" style="flex-direction:column; gap:24px;">
+            <div class="card card-pad">
+              <div class="flex-between mb-4">
+                <h2 class="section-title">Weekly Study Progress</h2>
+                <span class="badge badge-info">This week</span>
+              </div>
+              <div class="chart-wrap"><canvas id="weekly-chart"></canvas></div>
+            </div>
+
+            <div class="card card-pad">
+              <div class="flex-between mb-4">
+                <h2 class="section-title">Today's Tasks</h2>
+                <a href="planner.html" class="text-sm link-primary" style="color:var(--primary); font-weight:600;">View all</a>
+              </div>
+              <div id="today-tasks">
+                <div class="task-item">
+                  <button class="task-check" aria-label="Mark task complete"></button>
+                  <div>
+                    <p class="task-title">UI/UX Design Assignment</p>
+                    <p class="task-meta">Due today · High priority</p>
+                  </div>
+                </div>
+                <div class="task-item">
+                  <button class="task-check" aria-label="Mark task complete"></button>
+                  <div>
+                    <p class="task-title">Software Testing Revision</p>
+                    <p class="task-meta">1 hour · Medium priority</p>
+                  </div>
+                </div>
+                <div class="task-item">
+                  <button class="task-check checked" aria-label="Mark task complete"><i class="fa-solid fa-check"></i></button>
+                  <div>
+                    <p class="task-title done">Database Practice</p>
+                    <p class="task-meta">Completed at 9:30 AM</p>
+                  </div>
+                </div>
+                <div class="task-item">
+                  <button class="task-check" aria-label="Mark task complete"></button>
+                  <div>
+                    <p class="task-title">Read Chapter 4</p>
+                    <p class="task-meta">30 mins · Low priority</p>
+                  </div>
+                </div>
+                <div class="task-item">
+                  <button class="task-check" aria-label="Mark task complete"></button>
+                  <div>
+                    <p class="task-title">Prepare Presentation</p>
+                    <p class="task-meta">Due tomorrow · Medium priority</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right column -->
+          <div class="flex" style="flex-direction:column; gap:24px;">
+            <div class="card card-pad">
+              <h2 class="section-title mb-4">Upcoming Assignments</h2>
+              <div class="assignment-mini">
+                <div class="assignment-mini-top">
+                  <span class="course-tag">UI/UX Design</span>
+                  <span class="badge badge-high">High</span>
+                </div>
+                <h4>UI/UX Case Study</h4>
+                <p class="due"><i class="fa-regular fa-calendar"></i> Due 20 August</p>
+                <div class="progress-track"><div class="progress-fill" style="width:40%"></div></div>
+              </div>
+              <div class="assignment-mini">
+                <div class="assignment-mini-top">
+                  <span class="course-tag">Software Testing</span>
+                  <span class="badge badge-medium">Medium</span>
+                </div>
+                <h4>Test Case Report</h4>
+                <p class="due"><i class="fa-regular fa-calendar"></i> Due 18 August</p>
+                <div class="progress-track"><div class="progress-fill" style="width:10%"></div></div>
+              </div>
+            </div>
+
+            <div class="card card-pad">
+              <h2 class="section-title mb-4">Today's Schedule</h2>
+              <div class="schedule-item">
+                <span class="schedule-time">09:00</span>
+                <span class="schedule-bar"></span>
+                <div><p class="schedule-title">UI/UX Design</p><p class="schedule-sub">Lecture · Room 204</p></div>
+              </div>
+              <div class="schedule-item">
+                <span class="schedule-time">11:00</span>
+                <span class="schedule-bar break"></span>
+                <div><p class="schedule-title">Break</p><p class="schedule-sub">Rest & recharge</p></div>
+              </div>
+              <div class="schedule-item">
+                <span class="schedule-time">12:00</span>
+                <span class="schedule-bar"></span>
+                <div><p class="schedule-title">Software Testing</p><p class="schedule-sub">Lab session</p></div>
+              </div>
+              <div class="schedule-item">
+                <span class="schedule-time">15:00</span>
+                <span class="schedule-bar"></span>
+                <div><p class="schedule-title">Programming</p><p class="schedule-sub">Self-study</p></div>
+              </div>
+              <div class="schedule-item">
+                <span class="schedule-time">18:00</span>
+                <span class="schedule-bar"></span>
+                <div><p class="schedule-title">Revision</p><p class="schedule-sub">Flashcards</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile bottom nav -->
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <ul>
+      <li><a href="dashboard.html" class="active"><i class="fa-solid fa-grid-2"></i>Home</a></li>
+      <li><a href="planner.html"><i class="fa-regular fa-calendar-days"></i>Planner</a></li>
+      <li><a href="assignments.html"><i class="fa-solid fa-list-check"></i>Tasks</a></li>
+      <li><a href="assistant.html"><i class="fa-solid fa-sparkles"></i>AI</a></li>
+      <li><a href="profile.html"><i class="fa-regular fa-user"></i>Profile</a></li>
+    </ul>
+  </nav>
+
+  <div id="toast-container"></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

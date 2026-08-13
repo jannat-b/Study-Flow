@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Assistant — StudyFlow</title>
+  <meta name="description" content="Chat with your personal AI study assistant for plans, summaries, and revision help." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+  <div class="sidebar-overlay"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="sidebar-brand">
+        <div class="logo-mark">SF</div>
+        <span>StudyFlow</span>
+      </div>
+      <nav class="nav-group">
+        <p class="nav-group-label">Menu</p>
+        <a href="dashboard.html" class="nav-link"><i class="fa-solid fa-grid-2"></i>Dashboard</a>
+        <a href="planner.html" class="nav-link"><i class="fa-regular fa-calendar-days"></i>Study Planner</a>
+        <a href="calendar.html" class="nav-link"><i class="fa-solid fa-calendar"></i>Calendar</a>
+        <a href="assignments.html" class="nav-link"><i class="fa-solid fa-list-check"></i>Assignments</a>
+        <a href="assistant.html" class="nav-link active"><i class="fa-solid fa-sparkles"></i>AI Assistant</a>
+        <a href="progress.html" class="nav-link"><i class="fa-solid fa-chart-line"></i>Progress</a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="profile.html" class="nav-link"><i class="fa-regular fa-user"></i>Profile</a>
+        <a href="settings.html" class="nav-link"><i class="fa-solid fa-gear"></i>Settings</a>
+        <a href="index.html" class="nav-link" data-logout><i class="fa-solid fa-arrow-right-from-bracket"></i>Logout</a>
+      </div>
+    </aside>
+
+    <div>
+      <header class="topbar">
+        <button class="hamburger-btn" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+        <label class="topbar-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" placeholder="Search tasks, assignments, notes..." aria-label="Search" />
+        </label>
+        <div class="topbar-actions">
+          <button class="icon-btn" data-notif-btn aria-label="Notifications"><i class="fa-regular fa-bell"></i><span class="dot"></span></button>
+          <a href="profile.html" class="user-chip">
+            <div class="avatar">BR</div>
+            <span class="user-name">Bushra Rahman</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <div class="greeting-row">
+          <div>
+            <h1 class="page-title">StudyFlow AI</h1>
+            <p class="page-subtitle">Your personal study assistant.</p>
+          </div>
+        </div>
+
+        <div class="card assistant-shell">
+          <div class="chat-window" id="chat-window">
+            <div class="chat-msg ai">
+              <div class="chat-avatar ai"><i class="fa-solid fa-sparkles"></i></div>
+              <div class="chat-bubble">Hi Bushra! I'm your StudyFlow AI assistant. Ask me to build a study plan, summarize notes, explain a topic, or create revision questions.</div>
+            </div>
+            <div class="chat-msg user">
+              <div class="chat-avatar you"><i class="fa-solid fa-user"></i></div>
+              <div class="chat-bubble">Create a study plan for my UI/UX exam.</div>
+            </div>
+            <div class="chat-msg ai">
+              <div class="chat-avatar ai"><i class="fa-solid fa-sparkles"></i></div>
+              <div class="chat-bubble">Sure! Here's a suggested study plan:
+
+Day 1 — Review design principles & heuristics
+Day 2 — Practice wireframing & prototyping
+Day 3 — Study color theory & typography
+Day 4 — Mock case study + timed practice
+Day 5 — Light review + rest before the exam
+
+Want me to add these to your Study Planner?</div>
+            </div>
+          </div>
+
+          <div class="prompt-suggestions">
+            <button class="prompt-chip" data-prompt="Create a study plan for my upcoming exam">Create a study plan</button>
+            <button class="prompt-chip" data-prompt="Summarize my notes">Summarize my notes</button>
+            <button class="prompt-chip" data-prompt="Explain a topic to me">Explain a topic</button>
+            <button class="prompt-chip" data-prompt="Help me prepare for an exam">Help me prepare for an exam</button>
+            <button class="prompt-chip" data-prompt="Create revision questions">Create revision questions</button>
+          </div>
+
+          <div class="chat-input-row">
+            <input type="text" id="chat-input" placeholder="Ask StudyFlow AI anything..." aria-label="Message" />
+            <button class="chat-send-btn" id="chat-send" aria-label="Send message"><i class="fa-solid fa-paper-plane"></i></button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <ul>
+      <li><a href="dashboard.html"><i class="fa-solid fa-grid-2"></i>Home</a></li>
+      <li><a href="planner.html"><i class="fa-regular fa-calendar-days"></i>Planner</a></li>
+      <li><a href="assignments.html"><i class="fa-solid fa-list-check"></i>Tasks</a></li>
+      <li><a href="assistant.html" class="active"><i class="fa-solid fa-sparkles"></i>AI</a></li>
+      <li><a href="profile.html"><i class="fa-regular fa-user"></i>Profile</a></li>
+    </ul>
+  </nav>
+
+  <div id="toast-container"></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/assistant.js"></script>
+</body>
+</html>

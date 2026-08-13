@@ -1,0 +1,107 @@
+/* ==========================================================================
+   StudyFlow — Login Page
+   ========================================================================== */
+
+.login-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+}
+
+/* ---------- Left panel: brand / illustration ---------- */
+.login-brand-panel {
+  background: linear-gradient(160deg, var(--primary) 0%, var(--secondary) 100%);
+  color: #fff;
+  padding: var(--space-7);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+.login-brand-panel .sidebar-brand { margin-bottom: 0; padding: 0; }
+.login-brand-panel .logo-mark { background: rgba(255,255,255,0.18); }
+.login-brand-panel .sidebar-brand span { color: #fff; }
+
+.login-copy { max-width: 380px; margin: auto 0; }
+.login-copy h1 {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: var(--space-3);
+}
+.login-copy p { font-size: 15.5px; opacity: 0.9; line-height: 1.6; }
+
+/* Illustration built entirely with inline SVG in HTML; this just frames it */
+.login-illustration { margin: var(--space-6) 0; }
+
+.login-stats { display: flex; gap: var(--space-6); }
+.login-stats div { }
+.login-stats strong { display: block; font-size: 22px; font-weight: 800; }
+.login-stats span { font-size: 12.5px; opacity: 0.85; }
+
+/* decorative blobs */
+.login-brand-panel::before,
+.login-brand-panel::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+}
+.login-brand-panel::before { width: 320px; height: 320px; top: -120px; right: -100px; }
+.login-brand-panel::after { width: 220px; height: 220px; bottom: -80px; left: -60px; }
+
+/* ---------- Right panel: form ---------- */
+.login-form-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  background: var(--bg);
+}
+.login-form-card { width: 100%; max-width: 400px; }
+.login-form-card h2 { font-size: 25px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+.login-form-card .lead { color: var(--text-secondary); font-size: 14.5px; margin-bottom: var(--space-6); }
+
+.password-field { position: relative; }
+.password-toggle {
+  position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+  background: transparent; border: none; color: var(--text-secondary);
+  padding: 6px; display: flex;
+}
+.password-toggle:hover { color: var(--text); }
+
+.form-row-between { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-5); }
+.link-primary { color: var(--primary); font-weight: 600; font-size: 13.5px; }
+.link-primary:hover { text-decoration: underline; }
+
+.divider-row {
+  display: flex; align-items: center; gap: var(--space-3);
+  margin: var(--space-5) 0;
+  color: var(--text-secondary); font-size: 12.5px;
+}
+.divider-row::before, .divider-row::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+.btn-google {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; padding: 11px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  font-weight: 600; font-size: 14px; color: var(--text);
+}
+.btn-google:hover { background: var(--bg); }
+
+.signup-note { text-align: center; font-size: 13.5px; color: var(--text-secondary); margin-top: var(--space-6); }
+
+@media (max-width: 900px) {
+  .login-shell { grid-template-columns: 1fr; }
+  .login-brand-panel { display: none; }
+  .login-form-panel { min-height: 100vh; }
+}
+
+@media (max-width: 480px) {
+  .login-form-panel { padding: var(--space-4); }
+  .login-form-card h2 { font-size: 22px; }
+}
