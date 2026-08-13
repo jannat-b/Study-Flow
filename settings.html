@@ -12,6 +12,134 @@
 
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="dashboard.css" />
+
+  <style id="settings-responsive-fix">
+    /* Settings-only responsive fixes.
+       Desktop styling remains unchanged. */
+
+    @media (max-width: 900px) {
+      .main-content > .grid-2[style] {
+        grid-template-columns: 180px minmax(0, 1fr) !important;
+        gap: var(--space-5, 20px) !important;
+      }
+
+      .main-content > .grid-2[style] > * {
+        min-width: 0;
+      }
+
+      .main-content > .grid-2[style] > .settings-nav {
+        min-width: 0;
+      }
+
+      .main-content > .grid-2[style] > .flex {
+        min-width: 0;
+      }
+
+      .main-content .card {
+        min-width: 0;
+      }
+
+      .main-content .field input,
+      .main-content .field select {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .main-content > .grid-2[style] {
+        display: block !important;
+      }
+
+      .main-content > .grid-2[style] > .settings-nav {
+        display: flex;
+        width: 100%;
+        overflow-x: auto;
+        gap: 6px;
+        margin-bottom: 20px;
+        padding: 4px;
+        white-space: nowrap;
+        scrollbar-width: none;
+      }
+
+      .main-content > .grid-2[style] > .settings-nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .main-content > .grid-2[style] > .settings-nav a {
+        flex: 0 0 auto;
+        white-space: nowrap;
+      }
+
+      .main-content > .grid-2[style] > .flex {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .main-content > .grid-2[style] .card {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .main-content > .grid-2[style] .pref-row {
+        min-width: 0;
+        gap: 16px;
+      }
+
+      .main-content > .grid-2[style] .pref-row > div {
+        min-width: 0;
+      }
+
+      .main-content > .grid-2[style] .pref-row h4,
+      .main-content > .grid-2[style] .pref-row p {
+        overflow-wrap: anywhere;
+      }
+
+      .main-content > .grid-2[style] #language .field {
+        max-width: 100% !important;
+      }
+
+      .main-content > .grid-2[style] #language select {
+        width: 100%;
+      }
+
+      .main-content > .grid-2[style] .flex-between {
+        width: 100%;
+      }
+
+      .main-content > .grid-2[style] #save-settings {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .main-content > .grid-2[style] {
+        gap: 16px !important;
+      }
+
+      .main-content > .grid-2[style] > .settings-nav {
+        margin-bottom: 16px;
+      }
+
+      .main-content > .grid-2[style] > .settings-nav a {
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+
+      .main-content > .grid-2[style] .card-pad {
+        padding: 18px;
+      }
+
+      .main-content > .grid-2[style] .pref-row {
+        align-items: flex-start;
+      }
+
+      .main-content > .grid-2[style] .switch {
+        flex: 0 0 auto;
+      }
+    }
+  </style>
+
 </head>
 <body>
 
