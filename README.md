@@ -4,6 +4,8 @@ A fully static, responsive front-end for a university UI/UX project. Built with 
 
 ## What's inside
 
+All files live directly in the repository root (no subfolders) — this matches GitHub Pages serving the repo root directly.
+
 ```
 studyflow/
 ├── index.html          Login page
@@ -15,21 +17,20 @@ studyflow/
 ├── progress.html            Analytics & achievements
 ├── profile.html              Student profile
 ├── settings.html              Account, notifications, dark mode
-├── css/
-│   ├── style.css        Design tokens + app shell (sidebar/topbar/nav)
-│   ├── login.css         Login page styles
-│   └── dashboard.css      Styles for all internal app pages
-├── js/
-│   ├── main.js          Shared: mobile menu, dark mode, toasts, modals
-│   ├── login.js           Form validation
-│   ├── dashboard.js        Tasks + weekly chart
-│   ├── planner.js           Pomodoro timer
-│   ├── calendar.js           Month view + events (localStorage)
-│   ├── assignments.js         Kanban CRUD + drag/drop (localStorage)
-│   ├── assistant.js            Demo AI chat
-│   └── settings.js              Theme tiles + save feedback
-└── assets/images/        (empty — all art is inline SVG/icons)
+├── style.css            Design tokens + app shell (sidebar/topbar/nav)
+├── login.css             Login page styles
+├── dashboard.css          Styles for all internal app pages
+├── main.js              Shared: mobile menu, dark mode, toasts, modals
+├── login.js               Form validation
+├── dashboard.js            Tasks + weekly chart
+├── planner.js               Pomodoro timer
+├── calendar.js                Month view + events (localStorage)
+├── assignments.js              Kanban CRUD + drag/drop (localStorage)
+├── assistant.js                  Demo AI chat
+└── settings.js                    Theme tiles + save feedback
 ```
+
+All art is inline SVG or Font Awesome icons, so there are no image files to manage.
 
 ## Running it locally
 
